@@ -1,3 +1,4 @@
+import portrait from './saif-front.png'
 import Door from './Door'
 import Skills from './Skills'
 import React,{useEffect,useState} from 'react'
@@ -29,7 +30,7 @@ const skills=[
  ['Documentation','Make the next case easier.','Turn a repeat question into a short guide with the symptom, verified steps, and a way to tell whether the fix worked.']
 ]
 function Art(){
- return <div className="art" aria-label="Illustrated portrait of Saif in a blue blazer" role="img"><React.Suspense fallback={null}><Scene/></React.Suspense><img className="saif" src="./saif.png" alt="" fetchPriority="high"/></div>
+ return <div className="art" aria-label="Illustrated portrait of Saif in a blue blazer" role="img"><React.Suspense fallback={null}><Scene/></React.Suspense><img className="saif" src={portrait} alt="" fetchPriority="high"/></div>
 }
 function Work(){
  const [n,set]=useState(0),[Icon,type,title,question,reply,note]=cases[n]
@@ -49,8 +50,12 @@ function App(){
  const tick=t=>lenis?.raf(t*1000)
  if(lenis){
  lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tick)
- gsap.from('.intro > :not(a)',{y:22,opacity:.35,stagger:.06,duration:.62,ease:'power3.out'})
- gsap.from('.art',{opacity:.6,scale:.96,duration:.8})
+ gsap.timeline({defaults:{ease:'power3.out'}})
+ .from('.saif',{yPercent:6,scale:1.08,opacity:0,duration:1.5,transformOrigin:'50% 24%'})
+ .from('.intro > *',{clipPath:'inset(100% 0 -10% 0)',y:35,stagger:.13,duration:1},.18)
+ .from('.quote',{opacity:0,y:22,duration:1},.58)
+ .from('.quote .signature',{clipPath:'inset(0 100% -20% -20%)',duration:1.2},.9)
+ gsap.to('.saif',{filter:'brightness(.64)',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}})
  gsap.to('.art',{yPercent:12,scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}})
  gsap.utils.toArray('.milestones article').forEach((el,i)=>gsap.from(el,{opacity:0,y:50,delay:i*.12,scrollTrigger:{trigger:el,start:'top 94%'}}))
  gsap.utils.toArray('.inner').forEach(el=>gsap.from(el,{opacity:0,y:55,duration:.85,scrollTrigger:{trigger:el,start:'top 93%'}}))
